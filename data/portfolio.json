@@ -13,25 +13,25 @@
       "introduction": "I'm a Computer Science and Engineering student specializing in Cyber Security, focused on software development, artificial intelligence, and practical security engineering.",
       "location": "Madanapalle / Chennai, India",
       "availabilityText": "Open to Software, AI/ML & Security Opportunities",
-      "placementHighlight": "Placed at TCS — Assistant System Engineer-Trainee (2026)",
+      "placementHighlight": "Placed at TCS: Assistant System Engineer-Trainee (2026)",
       "showPlacementHighlight": true,
       "profileImageUrl": "/uploads/profile-nandakumar.jpg",
       "profileImageAlt": "Nandakumar Reddy portrait photograph"
     },
     "about": {
-      "sectionLabel": "02 — ABOUT ME",
+      "sectionLabel": "02: ABOUT ME",
       "title": "Engineering reliable systems at the intersection of software, AI, and security.",
       "paragraphs": [
         "I am a Computer Science and Engineering undergraduate specializing in Cyber Security at Saveetha School of Engineering, Chennai (2023–2027), maintaining a CGPA of 8.94/10.",
-        "My core interest lies in translating foundational computer science concepts—data structures, algorithms, backend architecture, and machine learning—into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
+        "My core interest lies in translating foundational computer science concepts: data structures, algorithms, backend architecture, and machine learning: into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
         "Through my internships as an AI Intern & Trainee at iStudio and a Web Development Intern at Labmentix Pvt. Ltd., I worked hands-on across preprocessing pipelines, TensorFlow models, frontend interfaces, and backend logic with disciplined Git workflows."
       ],
-      "problemSolvingApproach": "I break complex engineering tasks into verifiable stages—starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
+      "problemSolvingApproach": "I break complex engineering tasks into verifiable stages: starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
       "careerGoals": "Seeking to contribute as a Software Developer, Full Stack Developer, or AI/ML & Security Engineer building dependable, scalable systems.",
       "photoUrl": "/uploads/profile-nandakumar.jpg",
-      "photoAlt": "Nandakumar Reddy — CSE (Cyber Security) Student",
+      "photoAlt": "Nandakumar Reddy: CSE (Cyber Security) Student",
       "profilePanel": {
-        "degree": "B.E. — CSE (Cyber Security)",
+        "degree": "B.E.: CSE (Cyber Security)",
         "institution": "Saveetha School of Engineering, Chennai",
         "graduationYear": "2023 – 2027",
         "cgpa": "8.94 / 10",
@@ -198,7 +198,7 @@
       {
         "id": "face-recognition-pca-ann",
         "slug": "face-recognition-pca-ann",
-        "name": "Face Recognition System — PCA & ANN",
+        "name": "Face Recognition System: PCA & ANN",
         "category": "AI / ML",
         "shortDescription": "End-to-end biometric face recognition pipeline using Principal Component Analysis for dimensionality reduction and an Artificial Neural Network for classification.",
         "problemStatement": "Raw facial image matrices have high dimensionality that increases training overhead and noise sensitivity when building lightweight recognition pipelines.",
@@ -269,7 +269,7 @@
         "id": "tcs-placement",
         "role": "Assistant System Engineer-Trainee (Offer Received)",
         "organization": "Tata Consultancy Services (TCS)",
-        "period": "Selected — July 2026",
+        "period": "Selected: July 2026",
         "type": "Placement",
         "description": "Selected through the TCS campus/initial selection process for the Assistant System Engineer-Trainee role.",
         "highlights": [
@@ -305,7 +305,7 @@
     "education": [
       {
         "id": "be-cse",
-        "degree": "B.E. — Computer Science & Engineering (Cyber Security)",
+        "degree": "B.E.: Computer Science & Engineering (Cyber Security)",
         "institution": "Saveetha School of Engineering (SIMATS)",
         "location": "Chennai, Tamil Nadu",
         "period": "2023 – 2027",
@@ -336,20 +336,20 @@
       {
         "id": "oracle-java-11",
         "name": "Oracle Certified Professional: Java SE 11 Developer",
-        "issuer": "Oracle",
-        "issueDate": "Verified Credential",
-        "credentialId": "",
+        "issuer": "Oracle University",
+        "issueDate": "December 19, 2024",
+        "credentialId": "101024476OCPJSE11",
         "verifyUrl": "",
-        "imageUrl": ""
+        "imageUrl": "/uploads/Oracle_Java_SE_11_Developer.pdf"
       },
       {
         "id": "oracle-db-sql",
         "name": "Oracle Certified Specialist: Oracle Database SQL",
-        "issuer": "Oracle",
-        "issueDate": "Verified Credential",
-        "credentialId": "",
+        "issuer": "Oracle University",
+        "issueDate": "July 09, 2025",
+        "credentialId": "101024476OCSSQL12C",
         "verifyUrl": "",
-        "imageUrl": ""
+        "imageUrl": "/uploads/Oracle_Database_SQL_Specialist.pdf"
       },
       {
         "id": "oci-genai-2025",
@@ -373,17 +373,18 @@
     "achievements": [
       {
         "id": "sa-quiz-debugging",
-        "title": "Top Position — Technical Quiz & Code Debugging",
+        "title": "Top Position: Technical Quiz & Code Debugging",
         "eventOrIssuer": "SA Engineering College, Chennai",
         "date": "Oct 2024",
         "description": "Secured top placement in competitive technical quizzing and rapid code debugging challenges."
       },
       {
         "id": "simats-best-poster",
-        "title": "Best Poster Presentation Award",
+        "title": "Best Poster Presentation Award: Tech Star Summit 2025",
         "eventOrIssuer": "SIMATS Engineering College",
-        "date": "2024 – 2025",
-        "description": "Recognized for clear technical communication and visual presentation of engineering concepts."
+        "date": "2025",
+        "description": "Awarded at the Saveetha Transdisciplinary Annual Research Summit (Tech Star Summit 2025) for technical communication and poster presentation.",
+        "certificateUrl": "/uploads/SIMATS_Best_Poster_Award_2025.jpg"
       },
       {
         "id": "leetcode-dsa",
@@ -406,7 +407,7 @@
         "slug": "pca-and-ann-for-efficient-face-recognition",
         "title": "Why Combining PCA with ANNs Simplifies Biometric Face Recognition",
         "excerpt": "A practical breakdown of using Principal Component Analysis for eigenface compression before feeding features into a TensorFlow neural classifier.",
-        "content": "## Dimensionality Bottleneck in Image Classification\n\nRaw facial images—even at modest grayscale resolutions—produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.\n\n### 1. Preprocessing First\nUsing OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.\n\n### 2. Compressing with PCA\nPrincipal Component Analysis projects high-dimensional face vectors onto a compact orthogonal subspace (eigenfaces). Retaining components that capture dominant variance trims redundant dimensions significantly.\n\n### 3. Classification with TensorFlow ANN\nWith compact feature vectors, a lightweight Artificial Neural Network trains faster, generalizes better on smaller datasets, and keeps inference latency low.",
+        "content": "## Dimensionality Bottleneck in Image Classification\n\nRaw facial images: even at modest grayscale resolutions: produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.\n\n### 1. Preprocessing First\nUsing OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.\n\n### 2. Compressing with PCA\nPrincipal Component Analysis projects high-dimensional face vectors onto a compact orthogonal subspace (eigenfaces). Retaining components that capture dominant variance trims redundant dimensions significantly.\n\n### 3. Classification with TensorFlow ANN\nWith compact feature vectors, a lightweight Artificial Neural Network trains faster, generalizes better on smaller datasets, and keeps inference latency low.",
         "tags": [
           "AI / ML",
           "OpenCV",
@@ -442,7 +443,7 @@
     "documents": [
       {
         "id": "doc-resume",
-        "title": "Nandakumar Reddy — Official Resume (PDF)",
+        "title": "Nandakumar Reddy: Official Resume (PDF)",
         "category": "Resume",
         "fileUrl": "/uploads/Nandakumar_Reddy_Resume.pdf",
         "updatedAt": "2026-12-15",
@@ -456,7 +457,9 @@
       "githubUrl": "https://github.com/nandareddy24",
       "linkedinUrl": "https://www.linkedin.com/in/nanda-kumar-reddy-916204310/",
       "leetcodeUrl": "https://leetcode.com/u/nandakumarreddy/",
-      "recruiterNote": "Available for Software Development, Full Stack, AI/ML, and Cybersecurity engineering discussions, project walkthroughs, and placement interviews."
+      "recruiterNote": "Available for Software Development, Full Stack, AI/ML, and Cybersecurity engineering discussions, project walkthroughs, and placement interviews.",
+      "whatsappNumber": "+91 9182259195",
+      "whatsappMessage": "Hi NANDA REDDY, your profile looks amazing!"
     },
     "sectionOrder": [
       "about",
@@ -481,7 +484,7 @@
       "customDomain": ""
     },
     "seo": {
-      "siteTitle": "Nandakumar Reddy — Software Developer, AI/ML & Cybersecurity",
+      "siteTitle": "Nandakumar Reddy: Software Developer, AI/ML & Cybersecurity",
       "siteDescription": "Portfolio of Nandakumar Reddy A, B.E. CSE (Cyber Security) student at Saveetha School of Engineering. Projects in AI-based scam detection, PCA/ANN face recognition, and web engineering.",
       "ogTitle": "Nandakumar Reddy | Software Developer · AI/ML · Cybersecurity",
       "ogDescription": "Building Intelligent Software. Solving Real-World Problems. Explore projects, internships, Oracle certifications, and resume."
@@ -501,25 +504,25 @@
       "introduction": "I'm a Computer Science and Engineering student specializing in Cyber Security, focused on software development, artificial intelligence, and practical security engineering.",
       "location": "Madanapalle / Chennai, India",
       "availabilityText": "Open to Software, AI/ML & Security Opportunities",
-      "placementHighlight": "Placed at TCS — Assistant System Engineer-Trainee (2026)",
+      "placementHighlight": "Placed at TCS: Assistant System Engineer-Trainee (2026)",
       "showPlacementHighlight": true,
       "profileImageUrl": "/uploads/profile-nandakumar.jpg",
       "profileImageAlt": "Nandakumar Reddy portrait photograph"
     },
     "about": {
-      "sectionLabel": "02 — ABOUT ME",
+      "sectionLabel": "02: ABOUT ME",
       "title": "Engineering reliable systems at the intersection of software, AI, and security.",
       "paragraphs": [
         "I am a Computer Science and Engineering undergraduate specializing in Cyber Security at Saveetha School of Engineering, Chennai (2023–2027), maintaining a CGPA of 8.94/10.",
-        "My core interest lies in translating foundational computer science concepts—data structures, algorithms, backend architecture, and machine learning—into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
+        "My core interest lies in translating foundational computer science concepts: data structures, algorithms, backend architecture, and machine learning: into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
         "Through my internships as an AI Intern & Trainee at iStudio and a Web Development Intern at Labmentix Pvt. Ltd., I worked hands-on across preprocessing pipelines, TensorFlow models, frontend interfaces, and backend logic with disciplined Git workflows."
       ],
-      "problemSolvingApproach": "I break complex engineering tasks into verifiable stages—starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
+      "problemSolvingApproach": "I break complex engineering tasks into verifiable stages: starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
       "careerGoals": "Seeking to contribute as a Software Developer, Full Stack Developer, or AI/ML & Security Engineer building dependable, scalable systems.",
       "photoUrl": "/uploads/profile-nandakumar.jpg",
-      "photoAlt": "Nandakumar Reddy — CSE (Cyber Security) Student",
+      "photoAlt": "Nandakumar Reddy: CSE (Cyber Security) Student",
       "profilePanel": {
-        "degree": "B.E. — CSE (Cyber Security)",
+        "degree": "B.E.: CSE (Cyber Security)",
         "institution": "Saveetha School of Engineering, Chennai",
         "graduationYear": "2023 – 2027",
         "cgpa": "8.94 / 10",
@@ -686,7 +689,7 @@
       {
         "id": "face-recognition-pca-ann",
         "slug": "face-recognition-pca-ann",
-        "name": "Face Recognition System — PCA & ANN",
+        "name": "Face Recognition System: PCA & ANN",
         "category": "AI / ML",
         "shortDescription": "End-to-end biometric face recognition pipeline using Principal Component Analysis for dimensionality reduction and an Artificial Neural Network for classification.",
         "problemStatement": "Raw facial image matrices have high dimensionality that increases training overhead and noise sensitivity when building lightweight recognition pipelines.",
@@ -757,7 +760,7 @@
         "id": "tcs-placement",
         "role": "Assistant System Engineer-Trainee (Offer Received)",
         "organization": "Tata Consultancy Services (TCS)",
-        "period": "Selected — July 2026",
+        "period": "Selected: July 2026",
         "type": "Placement",
         "description": "Selected through the TCS campus/initial selection process for the Assistant System Engineer-Trainee role.",
         "highlights": [
@@ -793,7 +796,7 @@
     "education": [
       {
         "id": "be-cse",
-        "degree": "B.E. — Computer Science & Engineering (Cyber Security)",
+        "degree": "B.E.: Computer Science & Engineering (Cyber Security)",
         "institution": "Saveetha School of Engineering (SIMATS)",
         "location": "Chennai, Tamil Nadu",
         "period": "2023 – 2027",
@@ -824,20 +827,20 @@
       {
         "id": "oracle-java-11",
         "name": "Oracle Certified Professional: Java SE 11 Developer",
-        "issuer": "Oracle",
-        "issueDate": "Verified Credential",
-        "credentialId": "",
+        "issuer": "Oracle University",
+        "issueDate": "December 19, 2024",
+        "credentialId": "101024476OCPJSE11",
         "verifyUrl": "",
-        "imageUrl": ""
+        "imageUrl": "/uploads/Oracle_Java_SE_11_Developer.pdf"
       },
       {
         "id": "oracle-db-sql",
         "name": "Oracle Certified Specialist: Oracle Database SQL",
-        "issuer": "Oracle",
-        "issueDate": "Verified Credential",
-        "credentialId": "",
+        "issuer": "Oracle University",
+        "issueDate": "July 09, 2025",
+        "credentialId": "101024476OCSSQL12C",
         "verifyUrl": "",
-        "imageUrl": ""
+        "imageUrl": "/uploads/Oracle_Database_SQL_Specialist.pdf"
       },
       {
         "id": "oci-genai-2025",
@@ -861,17 +864,18 @@
     "achievements": [
       {
         "id": "sa-quiz-debugging",
-        "title": "Top Position — Technical Quiz & Code Debugging",
+        "title": "Top Position: Technical Quiz & Code Debugging",
         "eventOrIssuer": "SA Engineering College, Chennai",
         "date": "Oct 2024",
         "description": "Secured top placement in competitive technical quizzing and rapid code debugging challenges."
       },
       {
         "id": "simats-best-poster",
-        "title": "Best Poster Presentation Award",
+        "title": "Best Poster Presentation Award: Tech Star Summit 2025",
         "eventOrIssuer": "SIMATS Engineering College",
-        "date": "2024 – 2025",
-        "description": "Recognized for clear technical communication and visual presentation of engineering concepts."
+        "date": "2025",
+        "description": "Awarded at the Saveetha Transdisciplinary Annual Research Summit (Tech Star Summit 2025) for technical communication and poster presentation.",
+        "certificateUrl": "/uploads/SIMATS_Best_Poster_Award_2025.jpg"
       },
       {
         "id": "leetcode-dsa",
@@ -894,7 +898,7 @@
         "slug": "pca-and-ann-for-efficient-face-recognition",
         "title": "Why Combining PCA with ANNs Simplifies Biometric Face Recognition",
         "excerpt": "A practical breakdown of using Principal Component Analysis for eigenface compression before feeding features into a TensorFlow neural classifier.",
-        "content": "## Dimensionality Bottleneck in Image Classification\n\nRaw facial images—even at modest grayscale resolutions—produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.\n\n### 1. Preprocessing First\nUsing OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.\n\n### 2. Compressing with PCA\nPrincipal Component Analysis projects high-dimensional face vectors onto a compact orthogonal subspace (eigenfaces). Retaining components that capture dominant variance trims redundant dimensions significantly.\n\n### 3. Classification with TensorFlow ANN\nWith compact feature vectors, a lightweight Artificial Neural Network trains faster, generalizes better on smaller datasets, and keeps inference latency low.",
+        "content": "## Dimensionality Bottleneck in Image Classification\n\nRaw facial images: even at modest grayscale resolutions: produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.\n\n### 1. Preprocessing First\nUsing OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.\n\n### 2. Compressing with PCA\nPrincipal Component Analysis projects high-dimensional face vectors onto a compact orthogonal subspace (eigenfaces). Retaining components that capture dominant variance trims redundant dimensions significantly.\n\n### 3. Classification with TensorFlow ANN\nWith compact feature vectors, a lightweight Artificial Neural Network trains faster, generalizes better on smaller datasets, and keeps inference latency low.",
         "tags": [
           "AI / ML",
           "OpenCV",
@@ -930,7 +934,7 @@
     "documents": [
       {
         "id": "doc-resume",
-        "title": "Nandakumar Reddy — Official Resume (PDF)",
+        "title": "Nandakumar Reddy: Official Resume (PDF)",
         "category": "Resume",
         "fileUrl": "/uploads/Nandakumar_Reddy_Resume.pdf",
         "updatedAt": "2026-12-15",
@@ -944,7 +948,9 @@
       "githubUrl": "https://github.com/nandareddy24",
       "linkedinUrl": "https://www.linkedin.com/in/nanda-kumar-reddy-916204310/",
       "leetcodeUrl": "https://leetcode.com/u/nandakumarreddy/",
-      "recruiterNote": "Available for Software Development, Full Stack, AI/ML, and Cybersecurity engineering discussions, project walkthroughs, and placement interviews."
+      "recruiterNote": "Available for Software Development, Full Stack, AI/ML, and Cybersecurity engineering discussions, project walkthroughs, and placement interviews.",
+      "whatsappNumber": "+91 9182259195",
+      "whatsappMessage": "Hi NANDA REDDY, your profile looks amazing!"
     },
     "sectionOrder": [
       "about",
@@ -969,7 +975,7 @@
       "customDomain": ""
     },
     "seo": {
-      "siteTitle": "Nandakumar Reddy — Software Developer, AI/ML & Cybersecurity",
+      "siteTitle": "Nandakumar Reddy: Software Developer, AI/ML & Cybersecurity",
       "siteDescription": "Portfolio of Nandakumar Reddy A, B.E. CSE (Cyber Security) student at Saveetha School of Engineering. Projects in AI-based scam detection, PCA/ANN face recognition, and web engineering.",
       "ogTitle": "Nandakumar Reddy | Software Developer · AI/ML · Cybersecurity",
       "ogDescription": "Building Intelligent Software. Solving Real-World Problems. Explore projects, internships, Oracle certifications, and resume."
@@ -994,25 +1000,25 @@
           "introduction": "I'm a Computer Science and Engineering student specializing in Cyber Security, focused on software development, artificial intelligence, and practical security engineering.",
           "location": "Madanapalle / Chennai, India",
           "availabilityText": "Open to Software, AI/ML & Security Opportunities",
-          "placementHighlight": "Placed at TCS — Assistant System Engineer-Trainee (2026)",
+          "placementHighlight": "Placed at TCS: Assistant System Engineer-Trainee (2026)",
           "showPlacementHighlight": true,
           "profileImageUrl": "/uploads/profile-nandakumar.jpg",
           "profileImageAlt": "Nandakumar Reddy portrait photograph"
         },
         "about": {
-          "sectionLabel": "02 — ABOUT ME",
+          "sectionLabel": "02: ABOUT ME",
           "title": "Engineering reliable systems at the intersection of software, AI, and security.",
           "paragraphs": [
             "I am a Computer Science and Engineering undergraduate specializing in Cyber Security at Saveetha School of Engineering, Chennai (2023–2027), maintaining a CGPA of 8.93/10.",
-            "My core interest lies in translating foundational computer science concepts—data structures, algorithms, backend architecture, and machine learning—into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
+            "My core interest lies in translating foundational computer science concepts: data structures, algorithms, backend architecture, and machine learning: into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
             "Through my internships as an AI Intern & Trainee at iStudio and a Web Development Intern at Labmentix Pvt. Ltd., I worked hands-on across preprocessing pipelines, TensorFlow models, frontend interfaces, and backend logic with disciplined Git workflows."
           ],
-          "problemSolvingApproach": "I break complex engineering tasks into verifiable stages—starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
+          "problemSolvingApproach": "I break complex engineering tasks into verifiable stages: starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
           "careerGoals": "Seeking to contribute as a Software Developer, Full Stack Developer, or AI/ML & Security Engineer building dependable, scalable systems.",
           "photoUrl": "/uploads/profile-nandakumar.jpg",
-          "photoAlt": "Nandakumar Reddy — CSE (Cyber Security) Student",
+          "photoAlt": "Nandakumar Reddy: CSE (Cyber Security) Student",
           "profilePanel": {
-            "degree": "B.E. — CSE (Cyber Security)",
+            "degree": "B.E.: CSE (Cyber Security)",
             "institution": "Saveetha School of Engineering, Chennai",
             "graduationYear": "2023 – 2027",
             "cgpa": "8.93 / 10",
@@ -1179,7 +1185,7 @@
           {
             "id": "face-recognition-pca-ann",
             "slug": "face-recognition-pca-ann",
-            "name": "Face Recognition System — PCA & ANN",
+            "name": "Face Recognition System: PCA & ANN",
             "category": "AI / ML",
             "shortDescription": "End-to-end biometric face recognition pipeline using Principal Component Analysis for dimensionality reduction and an Artificial Neural Network for classification.",
             "problemStatement": "Raw facial image matrices have high dimensionality that increases training overhead and noise sensitivity when building lightweight recognition pipelines.",
@@ -1250,7 +1256,7 @@
             "id": "tcs-placement",
             "role": "Assistant System Engineer-Trainee (Offer Received)",
             "organization": "Tata Consultancy Services (TCS)",
-            "period": "Selected — July 2026",
+            "period": "Selected: July 2026",
             "type": "Placement",
             "description": "Selected through the TCS campus/initial selection process for the Assistant System Engineer-Trainee role.",
             "highlights": [
@@ -1286,7 +1292,7 @@
         "education": [
           {
             "id": "be-cse",
-            "degree": "B.E. — Computer Science & Engineering (Cyber Security)",
+            "degree": "B.E.: Computer Science & Engineering (Cyber Security)",
             "institution": "Saveetha School of Engineering (SIMATS)",
             "location": "Chennai, Tamil Nadu",
             "period": "2023 – 2027",
@@ -1354,7 +1360,7 @@
         "achievements": [
           {
             "id": "sa-quiz-debugging",
-            "title": "Top Position — Technical Quiz & Code Debugging",
+            "title": "Top Position: Technical Quiz & Code Debugging",
             "eventOrIssuer": "SA Engineering College, Chennai",
             "date": "Oct 2024",
             "description": "Secured top placement in competitive technical quizzing and rapid code debugging challenges."
@@ -1387,7 +1393,7 @@
             "slug": "pca-and-ann-for-efficient-face-recognition",
             "title": "Why Combining PCA with ANNs Simplifies Biometric Face Recognition",
             "excerpt": "A practical breakdown of using Principal Component Analysis for eigenface compression before feeding features into a TensorFlow neural classifier.",
-            "content": "## Dimensionality Bottleneck in Image Classification\n\nRaw facial images—even at modest grayscale resolutions—produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.\n\n### 1. Preprocessing First\nUsing OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.\n\n### 2. Compressing with PCA\nPrincipal Component Analysis projects high-dimensional face vectors onto a compact orthogonal subspace (eigenfaces). Retaining components that capture dominant variance trims redundant dimensions significantly.\n\n### 3. Classification with TensorFlow ANN\nWith compact feature vectors, a lightweight Artificial Neural Network trains faster, generalizes better on smaller datasets, and keeps inference latency low.",
+            "content": "## Dimensionality Bottleneck in Image Classification\n\nRaw facial images: even at modest grayscale resolutions: produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.\n\n### 1. Preprocessing First\nUsing OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.\n\n### 2. Compressing with PCA\nPrincipal Component Analysis projects high-dimensional face vectors onto a compact orthogonal subspace (eigenfaces). Retaining components that capture dominant variance trims redundant dimensions significantly.\n\n### 3. Classification with TensorFlow ANN\nWith compact feature vectors, a lightweight Artificial Neural Network trains faster, generalizes better on smaller datasets, and keeps inference latency low.",
             "tags": [
               "AI / ML",
               "OpenCV",
@@ -1423,7 +1429,7 @@
         "documents": [
           {
             "id": "doc-resume",
-            "title": "Nandakumar Reddy — Official Resume (PDF)",
+            "title": "Nandakumar Reddy: Official Resume (PDF)",
             "category": "Resume",
             "fileUrl": "/uploads/Nandakumar_Reddy_Resume.pdf",
             "updatedAt": "2026-12-15",
@@ -1462,7 +1468,7 @@
           "customDomain": ""
         },
         "seo": {
-          "siteTitle": "Nandakumar Reddy — Software Developer, AI/ML & Cybersecurity",
+          "siteTitle": "Nandakumar Reddy: Software Developer, AI/ML & Cybersecurity",
           "siteDescription": "Portfolio of Nandakumar Reddy A, B.E. CSE (Cyber Security) student at Saveetha School of Engineering. Projects in AI-based scam detection, PCA/ANN face recognition, and web engineering.",
           "ogTitle": "Nandakumar Reddy | Software Developer · AI/ML · Cybersecurity",
           "ogDescription": "Building Intelligent Software. Solving Real-World Problems. Explore projects, internships, Oracle certifications, and resume."
@@ -1494,6 +1500,42 @@
       "alt": "Nandakumar Reddy Resume PDF",
       "source": "initial",
       "uploadedAt": "2026-12-15T11:15:00.000Z"
+    },
+    {
+      "id": "media-oracle-java11",
+      "fileName": "Oracle_Java_SE_11_Developer.pdf",
+      "url": "/uploads/Oracle_Java_SE_11_Developer.pdf",
+      "mimeType": "application/pdf",
+      "sizeBytes": 884732,
+      "category": "certification",
+      "caption": "Oracle Certified Professional: Java SE 11 Developer (ID: 101024476OCPJSE11)",
+      "alt": "Oracle Certified Professional Java SE 11 Developer Certificate",
+      "source": "initial",
+      "uploadedAt": "2026-12-15T11:53:30.809Z"
+    },
+    {
+      "id": "media-oracle-sql",
+      "fileName": "Oracle_Database_SQL_Specialist.pdf",
+      "url": "/uploads/Oracle_Database_SQL_Specialist.pdf",
+      "mimeType": "application/pdf",
+      "sizeBytes": 883429,
+      "category": "certification",
+      "caption": "Oracle Certified Specialist: Oracle Database SQL (ID: 101024476OCSSQL12C)",
+      "alt": "Oracle Certified Specialist Database SQL Certificate",
+      "source": "initial",
+      "uploadedAt": "2026-12-15T11:53:30.817Z"
+    },
+    {
+      "id": "media-simats-poster-award",
+      "fileName": "SIMATS_Best_Poster_Award_2025.jpg",
+      "url": "/uploads/SIMATS_Best_Poster_Award_2025.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 315294,
+      "category": "achievement",
+      "caption": "SIMATS Engineering Tech Star Summit 2025: Best Poster Presentation Award",
+      "alt": "Nandakumar Reddy receiving award at SIMATS Engineering Tech Star Summit 2025",
+      "source": "initial",
+      "uploadedAt": "2026-12-15T11:53:30.817Z"
     }
   ],
   "updatedAt": "2026-12-15T11:15:00.000Z"

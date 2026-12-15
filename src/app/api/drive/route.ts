@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession, isHttpsRequest } from "@/lib/auth";
+import { checkRateLimit, getAdminSession, isHttpsRequest } from "@/lib/auth";
 import { addMediaAsset, readStore, sanitizePlainText } from "@/lib/cms";
 import { MediaAsset } from "@/types/portfolio";
 
@@ -127,6 +127,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`drive:${ip}`, 20, 60_000)) {
+    return NextResponse.json({ error: "Too many Drive requests. Please wait." }, { status: 429 });
+  }
   const session = await getAdminSession();
   if (!session.authenticated) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -336,7 +340,7 @@ export async function POST(req: NextRequest) {
             sizeBytes: buf.length,
             category,
             caption: sanitizePlainText(
-              body.captionPrefix ? `${body.captionPrefix} — ${origName}` : origName,
+              body.captionPrefix ? `${body.captionPrefix}: ${origName}` : origName,
               180
             ),
             alt: sanitizePlainText(origName, 180),

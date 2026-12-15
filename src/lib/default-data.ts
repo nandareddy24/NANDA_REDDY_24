@@ -39,27 +39,27 @@ export const DEFAULT_CONTENT: PortfolioContent = {
       "I'm a Computer Science and Engineering student specializing in Cyber Security, focused on software development, artificial intelligence, and practical security engineering.",
     location: "Madanapalle / Chennai, India",
     availabilityText: "Open to Software, AI/ML & Security Opportunities",
-    placementHighlight: "Placed at TCS — Assistant System Engineer-Trainee (2026)",
+    placementHighlight: "Placed at TCS: Assistant System Engineer-Trainee (2026)",
     showPlacementHighlight: true,
     profileImageUrl: "/uploads/profile-nandakumar.jpg",
     profileImageAlt: "Nandakumar Reddy portrait photograph",
   },
   about: {
-    sectionLabel: "02 — ABOUT ME",
+    sectionLabel: "02: ABOUT ME",
     title: "Engineering reliable systems at the intersection of software, AI, and security.",
     paragraphs: [
       "I am a Computer Science and Engineering undergraduate specializing in Cyber Security at Saveetha School of Engineering, Chennai (2023–2027), maintaining a CGPA of 8.94/10.",
-      "My core interest lies in translating foundational computer science concepts—data structures, algorithms, backend architecture, and machine learning—into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
+      "My core interest lies in translating foundational computer science concepts: data structures, algorithms, backend architecture, and machine learning: into practical applications that solve real problems such as digital payment fraud detection, URL safety analysis, and biometric identification.",
       "Through my internships as an AI Intern & Trainee at iStudio and a Web Development Intern at Labmentix Pvt. Ltd., I worked hands-on across preprocessing pipelines, TensorFlow models, frontend interfaces, and backend logic with disciplined Git workflows.",
     ],
     problemSolvingApproach:
-      "I break complex engineering tasks into verifiable stages—starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
+      "I break complex engineering tasks into verifiable stages: starting with clean data structures and input validation, building transparent prototypes, and validating edge cases before refinement.",
     careerGoals:
       "Seeking to contribute as a Software Developer, Full Stack Developer, or AI/ML & Security Engineer building dependable, scalable systems.",
     photoUrl: "/uploads/profile-nandakumar.jpg",
-    photoAlt: "Nandakumar Reddy — CSE (Cyber Security) Student",
+    photoAlt: "Nandakumar Reddy: CSE (Cyber Security) Student",
     profilePanel: {
-      degree: "B.E. — CSE (Cyber Security)",
+      degree: "B.E.: CSE (Cyber Security)",
       institution: "Saveetha School of Engineering, Chennai",
       graduationYear: "2023 – 2027",
       cgpa: "8.94 / 10",
@@ -213,7 +213,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     {
       id: "face-recognition-pca-ann",
       slug: "face-recognition-pca-ann",
-      name: "Face Recognition System — PCA & ANN",
+      name: "Face Recognition System: PCA & ANN",
       category: "AI / ML",
       shortDescription:
         "End-to-end biometric face recognition pipeline using Principal Component Analysis for dimensionality reduction and an Artificial Neural Network for classification.",
@@ -279,7 +279,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
       id: "tcs-placement",
       role: "Assistant System Engineer-Trainee (Offer Received)",
       organization: "Tata Consultancy Services (TCS)",
-      period: "Selected — July 2026",
+      period: "Selected: July 2026",
       type: "Placement",
       description:
         "Selected through the TCS campus/initial selection process for the Assistant System Engineer-Trainee role.",
@@ -318,7 +318,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
   education: [
     {
       id: "be-cse",
-      degree: "B.E. — Computer Science & Engineering (Cyber Security)",
+      degree: "B.E.: Computer Science & Engineering (Cyber Security)",
       institution: "Saveetha School of Engineering (SIMATS)",
       location: "Chennai, Tamil Nadu",
       period: "2023 – 2027",
@@ -349,20 +349,20 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     {
       id: "oracle-java-11",
       name: "Oracle Certified Professional: Java SE 11 Developer",
-      issuer: "Oracle",
-      issueDate: "Verified Credential",
-      credentialId: "",
+      issuer: "Oracle University",
+      issueDate: "December 19, 2024",
+      credentialId: "101024476OCPJSE11",
       verifyUrl: "",
-      imageUrl: "",
+      imageUrl: "/uploads/Oracle_Java_SE_11_Developer.pdf",
     },
     {
       id: "oracle-db-sql",
       name: "Oracle Certified Specialist: Oracle Database SQL",
-      issuer: "Oracle",
-      issueDate: "Verified Credential",
-      credentialId: "",
+      issuer: "Oracle University",
+      issueDate: "July 09, 2025",
+      credentialId: "101024476OCSSQL12C",
       verifyUrl: "",
-      imageUrl: "",
+      imageUrl: "/uploads/Oracle_Database_SQL_Specialist.pdf",
     },
     {
       id: "oci-genai-2025",
@@ -386,7 +386,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
   achievements: [
     {
       id: "sa-quiz-debugging",
-      title: "Top Position — Technical Quiz & Code Debugging",
+      title: "Top Position: Technical Quiz & Code Debugging",
       eventOrIssuer: "SA Engineering College, Chennai",
       date: "Oct 2024",
       description:
@@ -394,11 +394,12 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     },
     {
       id: "simats-best-poster",
-      title: "Best Poster Presentation Award",
+      title: "Best Poster Presentation Award: Tech Star Summit 2025",
       eventOrIssuer: "SIMATS Engineering College",
-      date: "2024 – 2025",
+      date: "2025",
       description:
-        "Recognized for clear technical communication and visual presentation of engineering concepts.",
+        "Awarded at the Saveetha Transdisciplinary Annual Research Summit (Tech Star Summit 2025) for technical communication and poster presentation.",
+      certificateUrl: "/uploads/SIMATS_Best_Poster_Award_2025.jpg",
     },
     {
       id: "leetcode-dsa",
@@ -426,7 +427,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
         "A practical breakdown of using Principal Component Analysis for eigenface compression before feeding features into a TensorFlow neural classifier.",
       content: `## Dimensionality Bottleneck in Image Classification
 
-Raw facial images—even at modest grayscale resolutions—produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.
+Raw facial images: even at modest grayscale resolutions: produce thousands of pixel features per sample. Feeding raw pixel vectors directly into dense neural layers increases parameter count, memory footprint, and sensitivity to lighting noise.
 
 ### 1. Preprocessing First
 Using OpenCV and NumPy, consistent face detection, alignment, grayscale conversion, and pixel normalization ensure PCA captures structural identity variance rather than background clutter.
@@ -469,7 +470,7 @@ Payment scams rarely rely on just one indicator. Fraudsters blend urgent social-
   documents: [
     {
       id: "doc-resume",
-      title: "Nandakumar Reddy — Official Resume (PDF)",
+      title: "Nandakumar Reddy: Official Resume (PDF)",
       category: "Resume",
       fileUrl: "/uploads/Nandakumar_Reddy_Resume.pdf",
       updatedAt: "2026-12-15",
@@ -479,6 +480,8 @@ Payment scams rarely rely on just one indicator. Fraudsters blend urgent social-
   contact: {
     email: "nandakumarreddy63@gmail.com",
     phone: "+91 9182259195",
+    whatsappNumber: "+91 9182259195",
+    whatsappMessage: "Hi NANDA REDDY, your profile looks amazing!",
     location: "Madanapalle, Andhra Pradesh, India",
     githubUrl: "https://github.com/nandareddy24",
     linkedinUrl: "https://www.linkedin.com/in/nanda-kumar-reddy-916204310/",
@@ -509,7 +512,7 @@ Payment scams rarely rely on just one indicator. Fraudsters blend urgent social-
     customDomain: "",
   },
   seo: {
-    siteTitle: "Nandakumar Reddy — Software Developer, AI/ML & Cybersecurity",
+    siteTitle: "Nandakumar Reddy: Software Developer, AI/ML & Cybersecurity",
     siteDescription:
       "Portfolio of Nandakumar Reddy A, B.E. CSE (Cyber Security) student at Saveetha School of Engineering. Projects in AI-based scam detection, PCA/ANN face recognition, and web engineering.",
     ogTitle: "Nandakumar Reddy | Software Developer · AI/ML · Cybersecurity",
@@ -542,6 +545,42 @@ export const INITIAL_MEDIA: MediaAsset[] = [
     alt: "Nandakumar Reddy Resume PDF",
     source: "initial",
     uploadedAt: "2026-12-15T11:15:00.000Z",
+  },
+  {
+    id: "media-oracle-java11",
+    fileName: "Oracle_Java_SE_11_Developer.pdf",
+    url: "/uploads/Oracle_Java_SE_11_Developer.pdf",
+    mimeType: "application/pdf",
+    sizeBytes: 884732,
+    category: "certification",
+    caption: "Oracle Certified Professional: Java SE 11 Developer (ID: 101024476OCPJSE11)",
+    alt: "Oracle Certified Professional Java SE 11 Developer Certificate",
+    source: "initial",
+    uploadedAt: "2026-12-15T11:50:00.000Z",
+  },
+  {
+    id: "media-oracle-sql",
+    fileName: "Oracle_Database_SQL_Specialist.pdf",
+    url: "/uploads/Oracle_Database_SQL_Specialist.pdf",
+    mimeType: "application/pdf",
+    sizeBytes: 883429,
+    category: "certification",
+    caption: "Oracle Certified Specialist: Oracle Database SQL (ID: 101024476OCSSQL12C)",
+    alt: "Oracle Certified Specialist Database SQL Certificate",
+    source: "initial",
+    uploadedAt: "2026-12-15T11:50:00.000Z",
+  },
+  {
+    id: "media-simats-poster-award",
+    fileName: "SIMATS_Best_Poster_Award_2025.jpg",
+    url: "/uploads/SIMATS_Best_Poster_Award_2025.jpg",
+    mimeType: "image/jpeg",
+    sizeBytes: 315294,
+    category: "achievement",
+    caption: "SIMATS Engineering Tech Star Summit 2025: Best Poster Presentation Award",
+    alt: "Nandakumar Reddy receiving award at SIMATS Engineering Tech Star Summit 2025",
+    source: "initial",
+    uploadedAt: "2026-12-15T11:50:00.000Z",
   },
 ];
 

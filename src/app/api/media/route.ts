@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth";
+import { checkRateLimit, getAdminSession } from "@/lib/auth";
 import {
   addMediaAsset,
   deleteMediaAsset,
@@ -49,6 +49,10 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`media:${ip}`, 20, 60_000)) {
+    return NextResponse.json({ error: "Too many uploads. Please wait." }, { status: 429 });
+  }
   const session = await getAdminSession();
   if (!session.authenticated) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

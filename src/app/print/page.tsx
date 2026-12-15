@@ -61,7 +61,7 @@ export default async function PrintPortfolioPage() {
               <div key={exp.id} className="space-y-1">
                 <div className="flex justify-between font-semibold text-slate-900">
                   <span>
-                    {exp.role} — {exp.organization}
+                    {exp.role}: {exp.organization}
                   </span>
                   <span className="text-xs font-normal text-slate-600">{exp.period}</span>
                 </div>

@@ -65,14 +65,14 @@ type EditorSubTab =
   | "resume";
 
 const SECTION_LABELS: Record<SectionKey, string> = {
-  about: "02 — About Me",
-  skills: "03 — Technical Skills",
-  projects: "04 — Featured Projects",
-  experience: "05 — Experience & Education",
-  certifications: "06 — Certifications & Achievements",
-  resume: "07 — Resume & Documents",
-  blog: "08 — Technical Notes / Blog",
-  contact: "09 — Contact & Footer",
+  about: "02: About Me",
+  skills: "03: Technical Skills",
+  projects: "04: Featured Projects",
+  experience: "05: Experience & Education",
+  certifications: "06: Certifications & Achievements",
+  resume: "07: Resume & Documents",
+  blog: "08: Technical Notes / Blog",
+  contact: "09: Contact & Footer",
 };
 
 export function AdminDashboard({
@@ -86,7 +86,7 @@ export function AdminDashboard({
   const [store, setStore] = useState<PortfolioStore>(initialStore);
   const [draft, setDraft] = useState<PortfolioContent>(initialStore.draft);
   const [messages, setMessages] = useState<ContactMessage[]>(initialMessages);
-  const [analytics, setAnalytics] = useState<AnalyticsStore>(initialAnalytics);
+  const [analytics] = useState<AnalyticsStore>(initialAnalytics);
 
   const [activeTab, setActiveTab] = useState<MainTab>("overview");
   const [editorTab, setEditorTab] = useState<EditorSubTab>("hero");
@@ -1926,7 +1926,27 @@ export function AdminDashboard({
                         setDraft({ ...draft, contact: { ...draft.contact, leetcodeUrl: v } })
                       }
                     />
+                    <Field
+                      label="WhatsApp Number (with country code)"
+                      value={draft.contact.whatsappNumber || draft.contact.phone}
+                      onChange={(v) =>
+                        setDraft({
+                          ...draft,
+                          contact: { ...draft.contact, whatsappNumber: v, phone: v },
+                        })
+                      }
+                    />
                   </div>
+                  <Field
+                    label="WhatsApp Pre-filled Message"
+                    value={
+                      draft.contact.whatsappMessage ||
+                      "Hi NANDA REDDY, your profile looks amazing!"
+                    }
+                    onChange={(v) =>
+                      setDraft({ ...draft, contact: { ...draft.contact, whatsappMessage: v } })
+                    }
+                  />
                   <Field
                     label="Recruiter Note"
                     value={draft.contact.recruiterNote}

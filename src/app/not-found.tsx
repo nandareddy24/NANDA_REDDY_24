@@ -10,7 +10,7 @@ export default function NotFound() {
         </div>
         <div className="space-y-2">
           <p className="font-mono-tech text-xs tracking-widest uppercase text-[var(--blue)]">
-            ERROR 404 — ROUTE NOT FOUND
+            ERROR 404: ROUTE NOT FOUND
           </p>
           <h1 className="font-heading text-3xl md:text-4xl font-bold tracking-tight">
             This page doesn&apos;t exist.

@@ -26,51 +26,54 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={`${project.name} details`}
       onClick={onClose}
     >
       <div
-        className="card-surface w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 space-y-6 my-auto"
+        className="surface-panel w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 space-y-6 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
           <div className="space-y-1.5">
-            <span className="font-mono-tech text-xs uppercase tracking-wider text-[var(--accent)]">
-              {project.category} · CASE STUDY
+            <span className="font-mono-tech text-xs text-[var(--accent)]">
+              {project.category} · Case study
             </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold">{project.name}</h2>
-            <p className="text-sm text-[var(--text-secondary)] max-w-2xl">
+            <h2 className="font-heading text-2xl sm:text-3xl font-medium tracking-tight">
+              {project.name}
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
               {project.shortDescription}
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="p-2 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] transition shrink-0"
+            className="p-2 rounded-lg border border-[var(--border)] hover:border-[var(--accent)] transition-colors shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-[var(--border)]">
+        <div className="rounded-lg overflow-hidden border border-[var(--border)]">
           <ProjectArchitectureVisual project={project} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 space-y-2.5">
-            <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--blue)]">
-              Problem Statement
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 space-y-2">
+            <h3 className="font-mono-tech text-xs text-[var(--text-muted)]">
+              Problem statement
             </h3>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
               {project.problemStatement}
             </p>
           </div>
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 space-y-2.5">
-            <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--accent)]">
-              My Contribution
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 space-y-2">
+            <h3 className="font-mono-tech text-xs text-[var(--accent)]">
+              Direct contribution
             </h3>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
               {project.contribution}
@@ -78,21 +81,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 space-y-3">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[var(--blue)]" />
-            <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-primary)]">
-              Architecture & Workflow
+            <Layers className="w-4 h-4 text-[var(--text-muted)]" strokeWidth={1.5} />
+            <h3 className="font-mono-tech text-xs text-[var(--text-primary)]">
+              Architecture and workflow
             </h3>
           </div>
-          <p className="text-xs sm:text-sm font-mono-tech text-[var(--text-secondary)] bg-[var(--surface)] border border-[var(--border)] rounded-xl p-3.5">
+          <p className="text-xs sm:text-sm font-mono-tech text-[var(--text-secondary)] bg-[var(--surface)] border border-[var(--border)] rounded-lg p-3">
             {project.architectureSummary}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {project.workflowSteps.map((step, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3"
+                className="flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3"
               >
                 <span className="font-mono-tech text-xs text-[var(--accent)] mt-0.5">
                   0{i + 1}
@@ -104,16 +107,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="space-y-3">
-          <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-            Key Features
-          </h3>
+          <h3 className="font-mono-tech text-xs text-[var(--text-muted)]">Key features</h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {project.keyFeatures.map((feat, idx) => (
               <li
                 key={idx}
                 className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"
               >
-                <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+                <CheckCircle2
+                  className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5"
+                  strokeWidth={1.5}
+                />
                 <span>{feat}</span>
               </li>
             ))}
@@ -122,8 +126,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {project.screenshots.length > 0 && (
           <div className="space-y-3">
-            <h3 className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-              Project Screenshots (Click to enlarge)
+            <h3 className="font-mono-tech text-xs text-[var(--text-muted)]">
+              Project screenshots
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {project.screenshots.map((shot, idx) => (
@@ -131,16 +135,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   key={idx}
                   type="button"
                   onClick={() => setLightboxImage(shot)}
-                  className="group relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--bg)] text-left"
+                  className="group relative rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--bg)] text-left"
                 >
                   <img
                     src={shot.url}
                     alt={shot.alt || shot.caption || project.name}
-                    className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform"
+                    className="w-full h-44 object-cover"
                   />
                   <div className="p-2.5 flex items-center justify-between text-xs text-[var(--text-secondary)]">
                     <span className="truncate">{shot.caption || `Screenshot ${idx + 1}`}</span>
-                    <Maximize2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    <Maximize2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
                   </div>
                 </button>
               ))}
@@ -152,7 +156,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono-tech text-xs text-[var(--text-secondary)]"
+              className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono-tech text-xs text-[var(--text-secondary)]"
             >
               {tech}
             </span>
@@ -166,10 +170,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-sm font-medium hover:border-[var(--accent)] transition"
+                className="btn-secondary inline-flex items-center gap-2 px-4 py-2 text-sm font-medium"
               >
                 <GitHubIcon className="w-4 h-4" />
-                GitHub Profile / Code
+                GitHub repository
               </a>
             )}
             {project.liveDemoUrl && (
@@ -177,19 +181,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] px-4 py-2 text-sm font-semibold hover:opacity-90 transition"
+                className="btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm font-medium"
               >
-                <ExternalLink className="w-4 h-4" />
-                Live Demo
+                <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
+                Live demo
               </a>
             )}
           </div>
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--blue)] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
           >
-            Open Full Case Study Page
-            <ArrowRight className="w-4 h-4" />
+            Open full case study page
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </Link>
         </div>
       </div>
@@ -206,6 +210,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="flex items-center justify-between text-white">
               <p className="text-sm">{lightboxImage.caption}</p>
               <button
+                type="button"
                 onClick={() => setLightboxImage(null)}
                 className="p-2 rounded-lg bg-white/10 hover:bg-white/20"
               >
@@ -215,7 +220,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <img
               src={lightboxImage.url}
               alt={lightboxImage.caption}
-              className="w-full max-h-[82vh] object-contain rounded-xl border border-white/15"
+              className="w-full max-h-[82vh] object-contain rounded-lg border border-white/15"
             />
           </div>
         </div>

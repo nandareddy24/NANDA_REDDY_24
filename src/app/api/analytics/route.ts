@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth";
+import { checkRateLimit, getAdminSession } from "@/lib/auth";
 import { readAnalytics, trackAnalyticsEvent } from "@/lib/cms";
 
 export async function GET() {
@@ -12,6 +12,10 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`analytics:${ip}`, 30, 60_000)) {
+    return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
+  }
   try {
     const body = (await req.json()) as {
       type?: "view" | "resume_download" | "project_click";

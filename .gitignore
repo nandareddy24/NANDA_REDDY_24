@@ -45,3 +45,4 @@ next-env.d.ts
 /data/RECOVERY_CODE.txt
 /data/messages.json
 /data/analytics.json
+/data/*.tmp

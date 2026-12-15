@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/auth";
 
 interface GithubUserResponse {
   login: string;
@@ -39,6 +40,10 @@ interface LeetCodeGraphQLResponse {
 }
 
 export async function GET(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (!checkRateLimit(`profiles:${ip}`, 30, 60_000)) {
+    return NextResponse.json({ github: null, leetcode: null }, { status: 429 });
+  }
   const githubUser = (req.nextUrl.searchParams.get("github") || "nandareddy24").replace(
     /[^a-zA-Z0-9-]/g,
     ""

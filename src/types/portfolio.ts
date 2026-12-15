@@ -133,6 +133,8 @@ export interface DocumentItem {
 export interface ContactData {
   email: string;
   phone: string;
+  whatsappNumber?: string;
+  whatsappMessage?: string;
   location: string;
   githubUrl: string;
   linkedinUrl: string;

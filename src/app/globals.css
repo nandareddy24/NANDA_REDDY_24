@@ -1,33 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0d10;
-  --surface: #141820;
-  --surface-hover: #1a202b;
-  --text-primary: #f4f5f7;
-  --text-secondary: #a1a8b3;
-  --accent: #b6f36b;
-  --accent-contrast: #0b0d10;
-  --accent-soft: rgba(182, 243, 107, 0.12);
-  --blue: #77a7ff;
-  --blue-soft: rgba(119, 167, 255, 0.12);
-  --border: #272d36;
-  --glass: rgba(11, 13, 16, 0.82);
+  --bg: #07080d;
+  --surface: #0f121a;
+  --surface-raised: #161b26;
+  --surface-hover: #1b2130;
+  --text-primary: #eef0f5;
+  --text-secondary: #a3a9b8;
+  --text-muted: #767f94;
+  --accent: #2dd4bf;
+  --accent-contrast: #041412;
+  --accent-soft: rgba(45, 212, 191, 0.1);
+  --blue: #2dd4bf;
+  --blue-soft: rgba(45, 212, 191, 0.1);
+  --positive: #4cc38a;
+  --border: rgba(238, 240, 245, 0.09);
+  --border-strong: rgba(238, 240, 245, 0.16);
+  --glass: rgba(7, 8, 13, 0.88);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.light {
   --bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-hover: #f0f3f7;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --accent: #4d7c0f;
+  --surface-raised: #eceff4;
+  --surface-hover: #e5e9f0;
+  --text-primary: #111827;
+  --text-secondary: #4b5565;
+  --text-muted: #6b7487;
+  --accent: #0f766e;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(132, 204, 22, 0.16);
-  --blue: #2563eb;
-  --blue-soft: rgba(37, 99, 235, 0.1);
-  --border: #dce2ea;
-  --glass: rgba(246, 247, 249, 0.85);
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --blue: #0f766e;
+  --blue-soft: rgba(15, 118, 110, 0.08);
+  --positive: #16a34a;
+  --border: rgba(17, 24, 39, 0.09);
+  --border-strong: rgba(17, 24, 39, 0.18);
+  --glass: rgba(246, 247, 249, 0.9);
 }
 
 @theme inline {
@@ -58,7 +67,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
 }
 
 .font-heading {
@@ -67,22 +76,66 @@ body {
 
 .font-mono-tech {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-.editorial-grid-bg {
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 28px 28px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
+.surface-panel,
 .card-surface {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+  border-radius: 12px;
+  transition: border-color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
 }
 
+.surface-panel:hover,
 .card-surface:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-color: var(--border-strong);
+}
+
+.editorial-grid-bg {
+  background-color: var(--bg);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: opacity 160ms var(--ease-ui), transform 140ms var(--ease-ui);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  transition: border-color 160ms var(--ease-ui), background-color 160ms var(--ease-ui), transform 140ms var(--ease-ui);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--accent);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.portrait-blend {
+  mask-image: radial-gradient(ellipse 88% 92% at 50% 42%, #000 66%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 42%, #000 66%, transparent 100%);
 }
 
 @media print {

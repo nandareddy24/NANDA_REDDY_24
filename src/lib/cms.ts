@@ -59,7 +59,7 @@ export async function getDraftContent(): Promise<PortfolioContent> {
 
 export async function saveDraftContent(draft: PortfolioContent): Promise<PortfolioStore> {
   const store = await readStore();
-  store.draft = draft;
+  store.draft = sanitizePortfolioContent(draft);
   await writeStore(store);
   return store;
 }
@@ -217,6 +217,56 @@ export async function trackAnalyticsEvent(
 export function sanitizePlainText(input: string, maxLen = 4000): string {
   return input
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/<[^>]*>/g, "")
     .trim()
     .slice(0, maxLen);
+}
+
+export function sanitizeSafeUrl(url: string): string {
+  const trimmed = (url || "").trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith("/uploads/")) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+function sanitizePortfolioContent(content: PortfolioContent): PortfolioContent {
+  const clean = structuredClone(content);
+  clean.hero.profileImageUrl = sanitizeSafeUrl(clean.hero.profileImageUrl) || "/uploads/profile-nandakumar.jpg";
+  clean.about.photoUrl = sanitizeSafeUrl(clean.about.photoUrl) || "/uploads/profile-nandakumar.jpg";
+  clean.resume.fileUrl = sanitizeSafeUrl(clean.resume.fileUrl) || "/uploads/Nandakumar_Reddy_Resume.pdf";
+  clean.contact.githubUrl = sanitizeSafeUrl(clean.contact.githubUrl);
+  clean.contact.linkedinUrl = sanitizeSafeUrl(clean.contact.linkedinUrl);
+  clean.contact.leetcodeUrl = sanitizeSafeUrl(clean.contact.leetcodeUrl);
+  clean.features.customDomain = sanitizeSafeUrl(clean.features.customDomain);
+  clean.projects = clean.projects.map((p) => ({
+    ...p,
+    githubUrl: sanitizeSafeUrl(p.githubUrl),
+    liveDemoUrl: sanitizeSafeUrl(p.liveDemoUrl),
+    thumbnailUrl: sanitizeSafeUrl(p.thumbnailUrl),
+    screenshots: (p.screenshots || [])
+      .map((s) => ({ ...s, url: sanitizeSafeUrl(s.url) }))
+      .filter((s) => Boolean(s.url)),
+  }));
+  clean.certifications = clean.certifications.map((c) => ({
+    ...c,
+    verifyUrl: sanitizeSafeUrl(c.verifyUrl),
+    imageUrl: sanitizeSafeUrl(c.imageUrl),
+  }));
+  clean.experiences = clean.experiences.map((e) => ({
+    ...e,
+    certificateUrl: e.certificateUrl ? sanitizeSafeUrl(e.certificateUrl) || undefined : undefined,
+  }));
+  clean.achievements = clean.achievements.map((a) => ({
+    ...a,
+    certificateUrl: a.certificateUrl ? sanitizeSafeUrl(a.certificateUrl) || undefined : undefined,
+  }));
+  return clean;
 }
