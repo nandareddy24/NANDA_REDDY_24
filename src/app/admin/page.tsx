@@ -23,7 +23,6 @@ export default async function AdminPage() {
       initialMessages={messages}
       initialAnalytics={analytics}
       adminEmail={session.email}
-      mustChangeDefaultPassword={Boolean(session.mustChangeDefaultPassword)}
     />
   );
 }

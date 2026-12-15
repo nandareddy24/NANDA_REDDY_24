@@ -31,7 +31,6 @@ export async function POST(req: NextRequest) {
 
     const res = NextResponse.json({
       ok: true,
-      mustChangeDefaultPassword: Boolean(result.mustChangeDefaultPassword),
     });
 
     res.cookies.set(SESSION_COOKIE_NAME, result.token, {

@@ -13,13 +13,11 @@ interface AdminAccount {
   passwordSalt: string;
   passwordHash: string;
   sessionSecret: string;
-  recoveryCodeHash: string;
   tokenVersion: number;
-  mustChangeDefaultPassword: boolean;
   updatedAt: string;
 }
 
-function hashPassword(password: string, salt: string): string {
+export function hashPassword(password: string, salt: string): string {
   return crypto.scryptSync(password, salt, 64).toString("hex");
 }
 
@@ -28,10 +26,6 @@ function verifyPassword(password: string, salt: string, expectedHex: string): bo
   const expected = Buffer.from(expectedHex, "hex");
   if (actual.length !== expected.length) return false;
   return crypto.timingSafeEqual(actual, expected);
-}
-
-function sha256(value: string): string {
-  return crypto.createHash("sha256").update(value).digest("hex");
 }
 
 async function ensureAdminAccount(): Promise<AdminAccount> {
@@ -45,28 +39,20 @@ async function ensureAdminAccount(): Promise<AdminAccount> {
     throw new Error("Corrupt admin file");
   } catch {
     const defaultEmail = process.env.ADMIN_EMAIL || "nandakumarreddy63@gmail.com";
-    const generatedPass =
+    const initialPass =
       process.env.ADMIN_INITIAL_PASSWORD || crypto.randomBytes(12).toString("base64url");
     const salt = crypto.randomBytes(16).toString("hex");
-    const recoveryCode = `NR-${crypto.randomBytes(6).toString("hex").toUpperCase()}`;
 
     const account: AdminAccount = {
       email: defaultEmail.toLowerCase(),
       passwordSalt: salt,
-      passwordHash: hashPassword(generatedPass, salt),
+      passwordHash: hashPassword(initialPass, salt),
       sessionSecret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
-      recoveryCodeHash: sha256(recoveryCode),
       tokenVersion: 1,
-      mustChangeDefaultPassword: !process.env.ADMIN_INITIAL_PASSWORD,
       updatedAt: new Date().toISOString(),
     };
 
     await fs.writeFile(ADMIN_PATH, JSON.stringify(account, null, 2), "utf-8");
-    await fs.writeFile(
-      path.join(DATA_DIR, "RECOVERY_CODE.txt"),
-      `Admin Email: ${account.email}\nInitial One-Time Password: ${generatedPass}\nRecovery Code (for password reset at /admin/login): ${recoveryCode}\nKeep this file private and delete after saving.\n`,
-      "utf-8"
-    );
     return account;
   }
 }
@@ -114,7 +100,7 @@ function verifyToken(
 export async function authenticateAdmin(
   email: string,
   password: string
-): Promise<{ ok: boolean; token?: string; mustChangeDefaultPassword?: boolean }> {
+): Promise<{ ok: boolean; token?: string }> {
   const account = await ensureAdminAccount();
   if (email.trim().toLowerCase() !== account.email) {
     return { ok: false };
@@ -133,14 +119,12 @@ export async function authenticateAdmin(
   return {
     ok: true,
     token,
-    mustChangeDefaultPassword: account.mustChangeDefaultPassword,
   };
 }
 
 export async function getAdminSession(): Promise<{
   authenticated: boolean;
   email?: string;
-  mustChangeDefaultPassword?: boolean;
 }> {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
@@ -154,59 +138,7 @@ export async function getAdminSession(): Promise<{
   return {
     authenticated: true,
     email: account.email,
-    mustChangeDefaultPassword: account.mustChangeDefaultPassword,
   };
-}
-
-export async function changeAdminPassword(
-  currentPassword: string,
-  newPassword: string
-): Promise<{ ok: boolean; error?: string }> {
-  if (newPassword.length < 10) {
-    return { ok: false, error: "New password must be at least 10 characters." };
-  }
-  const account = await ensureAdminAccount();
-  if (!verifyPassword(currentPassword, account.passwordSalt, account.passwordHash)) {
-    return { ok: false, error: "Current password is incorrect." };
-  }
-  const newSalt = crypto.randomBytes(16).toString("hex");
-  account.passwordSalt = newSalt;
-  account.passwordHash = hashPassword(newPassword, newSalt);
-  account.mustChangeDefaultPassword = false;
-  account.tokenVersion += 1;
-  await saveAdminAccount(account);
-  return { ok: true };
-}
-
-export async function resetPasswordWithRecoveryCode(
-  email: string,
-  recoveryCode: string,
-  newPassword: string
-): Promise<{ ok: boolean; error?: string }> {
-  if (newPassword.length < 10) {
-    return { ok: false, error: "New password must be at least 10 characters." };
-  }
-  const account = await ensureAdminAccount();
-  if (email.trim().toLowerCase() !== account.email) {
-    return { ok: false, error: "Email does not match the registered admin account." };
-  }
-  if (sha256(recoveryCode.trim()) !== account.recoveryCodeHash) {
-    return { ok: false, error: "Invalid recovery code." };
-  }
-  const newSalt = crypto.randomBytes(16).toString("hex");
-  const nextRecovery = `NR-${crypto.randomBytes(6).toString("hex").toUpperCase()}`;
-  account.passwordSalt = newSalt;
-  account.passwordHash = hashPassword(newPassword, newSalt);
-  account.recoveryCodeHash = sha256(nextRecovery);
-  account.mustChangeDefaultPassword = false;
-  account.tokenVersion += 1;
-  await saveAdminAccount(account);
-  await fs.writeFile(
-    path.join(DATA_DIR, "RECOVERY_CODE.txt"),
-    `Admin Email: ${account.email}\nNew Recovery Code: ${nextRecovery}\n`,
-    "utf-8"
-  );
-  return { ok: true };
 }
 
 export async function invalidateAllSessions(): Promise<void> {

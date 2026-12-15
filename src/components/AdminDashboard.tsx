@@ -18,7 +18,6 @@ import {
   HardDriveUpload,
   History,
   Inbox,
-  KeyRound,
   LayoutDashboard,
   LogOut,
   Monitor,
@@ -27,7 +26,6 @@ import {
   RefreshCw,
   Rocket,
   Save,
-  ShieldAlert,
   Smartphone,
   Tablet,
   Trash2,
@@ -50,7 +48,6 @@ interface AdminDashboardProps {
   initialMessages: ContactMessage[];
   initialAnalytics: AnalyticsStore;
   adminEmail: string;
-  mustChangeDefaultPassword: boolean;
 }
 
 type MainTab = "overview" | "editor" | "media" | "preview" | "inbox";
@@ -80,7 +77,6 @@ export function AdminDashboard({
   initialMessages,
   initialAnalytics,
   adminEmail,
-  mustChangeDefaultPassword,
 }: AdminDashboardProps) {
   const router = useRouter();
   const [store, setStore] = useState<PortfolioStore>(initialStore);
@@ -120,9 +116,6 @@ export function AdminDashboard({
   const [driveBusy, setDriveBusy] = useState(false);
   const [driveTargetCategory, setDriveTargetCategory] =
     useState<MediaAsset["category"]>("project");
-
-  // Security password change state
-  const [pwForm, setPwForm] = useState({ currentPassword: "", newPassword: "" });
 
   const notify = (type: "ok" | "err", text: string) => {
     setToast({ type, text });
@@ -370,27 +363,6 @@ export function AdminDashboard({
     router.refresh();
   };
 
-  const handleChangePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const res = await fetch("/api/auth/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "change",
-          currentPassword: pwForm.currentPassword,
-          newPassword: pwForm.newPassword,
-        }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) throw new Error(data.error || "Password update failed");
-      notify("ok", "Password updated. Redirecting to sign in...");
-      setTimeout(() => router.push("/admin/login"), 1000);
-    } catch (err) {
-      notify("err", err instanceof Error ? err.message : "Password update failed");
-    }
-  };
-
   const moveSection = (idx: number, dir: -1 | 1) => {
     const next = [...draft.sectionOrder];
     const targetIdx = idx + dir;
@@ -506,23 +478,6 @@ export function AdminDashboard({
 
       {/* Banners & Toasts */}
       <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 pt-4 space-y-3">
-        {mustChangeDefaultPassword && (
-          <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-300 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 shrink-0" />
-              You are using the auto-generated initial password. Please update it under Inbox &
-              Security.
-            </span>
-            <button
-              type="button"
-              onClick={() => setActiveTab("inbox")}
-              className="underline font-semibold"
-            >
-              Change Password →
-            </button>
-          </div>
-        )}
-
         {toast && (
           <div
             className={`rounded-xl border px-4 py-3 text-xs flex items-center gap-2 ${
@@ -2480,35 +2435,11 @@ export function AdminDashboard({
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <form onSubmit={handleChangePassword} className="card-surface p-6 space-y-4">
-                <div className="flex items-center gap-2">
-                  <KeyRound className="w-4 h-4 text-[var(--accent)]" />
-                  <h2 className="font-heading text-lg font-semibold">Change Admin Password</h2>
-                </div>
-                <Field
-                  label="Current Password"
-                  type="password"
-                  value={pwForm.currentPassword}
-                  onChange={(v) => setPwForm({ ...pwForm, currentPassword: v })}
-                />
-                <Field
-                  label="New Password (min 8 characters)"
-                  type="password"
-                  value={pwForm.newPassword}
-                  onChange={(v) => setPwForm({ ...pwForm, newPassword: v })}
-                />
-                <button
-                  type="submit"
-                  className="w-full rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] py-2.5 text-xs font-semibold"
-                >
-                  Update Password
-                </button>
-              </form>
-
               <div className="card-surface p-6 space-y-3">
-                <h2 className="font-heading text-base font-semibold">Session Security</h2>
+                <h2 className="font-heading text-base font-semibold">Admin Credentials & Sessions</h2>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Invalidate every active admin cookie across all browsers and devices.
+                  Admin code is fixed and password reset is disabled. Use the control below to
+                  invalidate active sessions across all browsers and devices.
                 </p>
                 <button
                   type="button"
